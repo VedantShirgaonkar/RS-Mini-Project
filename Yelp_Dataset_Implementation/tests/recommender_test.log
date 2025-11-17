@@ -1,0 +1,97 @@
+======================================================================
+TESTING CONTEXT-AWARE RECOMMENDER SYSTEM
+======================================================================
+
+1️⃣  Initializing Recommender...
+🚀 Initializing Context-Aware Recommender System...
+📦 Loading cached models from models_cache/recommender_cache.pkl...
+  🔨 Building user-item matrix...
+  ✅ Matrix shape: (4896, 377)
+  📊 Matrix sparsity: 99.73%
+  ✅ Loaded 500 restaurants
+  ✅ Loaded 5000 reviews
+  ✅ Matrix shape: (4896, 377)
+✅ Loaded models from cache!
+
+✅ Data Verification:
+   - Businesses: 500
+   - Reviews: 5000
+   - Check-ins: 493
+   - User-Item Matrix: (4896, 377)
+   - Matrix Sparsity: 99.73%
+
+📊 Sample Businesses:
+   1. Abby Rappoport, LAC, CMQ - Santa Barbara (5.0⭐)
+   2. St Honore Pastries - Philadelphia (4.0⭐)
+   3. Perkiomen Valley Brewery - Green Lane (4.5⭐)
+
+======================================================================
+TEST 1: BASELINE RECOMMENDATIONS (Collaborative Filtering)
+======================================================================
+
+Testing with user: sLqm9fRo_u81kJCIRdzrMg
+This user has 5 reviews
+
+✅ Got 5 recommendations
+   1. Santa Barbara Shellfish Company - 4.0⭐ (Score: 17.139)
+   2. Mr. B's Bistro - 4.0⭐ (Score: 15.020)
+   3. Gaylord Opryland Resort & Convention Center - 3.0⭐ (Score: 12.741)
+
+======================================================================
+TEST 2: CONTEXT-AWARE - Italian Dinner
+======================================================================
+
+✅ Got 5 Italian dinner recommendations
+   1. Caleco's Bar & Grill
+      Categories: ['Bars', 'Nightlife', 'American (New)', 'Italian']
+      Rating: 3.0⭐ | Context Score: 19.529
+      Reason: Popular for dinner (avg 1.0★) • Frequently visited (878 check-ins) • 3.0★ rating • Good for groups • Outdoor seating
+   2. Noble Crust
+      Categories: ['Restaurants', 'Italian', 'Nightlife', 'Southern']
+      Rating: 4.5⭐ | Context Score: 15.432
+      Reason: Popular for dinner (avg 1.0★) • Frequently visited (457 check-ins) • 4.5★ rating • Good for groups • Outdoor seating
+   3. Zio's Italian Market
+      Categories: ['Food', 'Delis', 'Italian', 'Bakeries']
+      Rating: 4.5⭐ | Context Score: 14.159
+      Reason: Popular for dinner (avg 0.7★) • Frequently visited (264 check-ins) • 4.5★ rating • Good for groups • Outdoor seating
+
+======================================================================
+TEST 3: CONTEXT-AWARE - Breakfast
+======================================================================
+
+✅ Got 5 breakfast recommendations
+   1. Santa Barbara Shellfish Company - 4.0⭐
+      Context Score: 11.965
+      Reason: Popular for breakfast (avg 1.0★) • Frequently visited (6148 check-ins) • 4.0★ rating • Good for groups • Outdoor seating
+   2. Siam Elephant - 4.5⭐
+      Context Score: 10.626
+      Reason: Popular for breakfast (avg 0.9★) • Frequently visited (868 check-ins) • 4.5★ rating • Good for groups • Outdoor seating
+   3. Budweiser Brewery Experience - 4.5⭐
+      Context Score: 8.472
+      Reason: Popular for breakfast (avg 0.3★) • Frequently visited (1859 check-ins) • 4.5★ rating
+
+======================================================================
+TEST 4: TEMPORAL PATTERN VERIFICATION
+======================================================================
+
+✅ Temporal patterns learned for 1304 businesses
+
+======================================================================
+TEST 5: CONTEXT SENSITIVITY
+======================================================================
+
+Budget Lunch:
+   1. Blue Sage Vegetarian Grille (Score: 10.753)
+   2. Budweiser Brewery Experience (Score: 10.697)
+
+Expensive Dinner:
+   1. Mr. B's Bistro (Score: 16.446)
+   2. Gaylord Opryland Resort & Convention Center (Score: 11.741)
+
+Weekend Brunch:
+   1. Santa Barbara Shellfish Company (Score: 10.948)
+   2. Mr. B's Bistro (Score: 10.301)
+
+======================================================================
+✅ ALL TESTS PASSED - Recommender System Working Correctly!
+======================================================================

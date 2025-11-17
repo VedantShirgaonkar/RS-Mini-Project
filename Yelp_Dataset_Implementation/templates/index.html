@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Recommendation System - Chat Interface</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-utensils"></i> Restaurant Recommendation System</h1>
+                <p class="subtitle">Dark-mode control room for our context-aware recommender + LLM guide</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Chat Section -->
+            <section class="chat-section">
+                <div class="card">
+                    <div class="chat-header">
+                        <h2><i class="fas fa-comments"></i> Chat with Our AI Assistant</h2>
+                        <p class="chat-subtitle">Tell me what you're looking for and I'll help you find the perfect restaurant!</p>
+                    </div>
+                    
+                    <!-- Chat Messages Container -->
+                    <div class="chat-container" id="chatContainer">
+                        <div class="message bot-message">
+                            <div class="message-avatar bot-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <p>👋 Hi! I'm your restaurant recommendation assistant. Tell me what you're looking for!</p>
+                                <p class="message-hint">For example: "I want Italian food for dinner tonight" or "Looking for a budget-friendly lunch spot"</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Loading Spinner -->
+                    <div class="loading" id="loading" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Scoring context & fetching restaurants…</p>
+                    </div>
+                    
+                    <!-- Chat Input -->
+                    <div class="chat-input-container">
+                        <form id="chatForm">
+                            <div class="chat-input-wrapper">
+                                <input 
+                                    type="text" 
+                                    id="chatInput" 
+                                    placeholder="Type your message here... (e.g., 'I want Mexican food for dinner')"
+                                    autocomplete="off"
+                                    required
+                                >
+                                <button type="submit" class="btn-send" id="sendBtn">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Insight Panel -->
+            <aside class="insight-panel">
+                <div class="card context-card">
+                    <h3><i class="fas fa-satellite-dish"></i> Context Engine</h3>
+                    <div id="contextPanel" class="context-chips">
+                        <span class="chip chip-muted">Listening for preferences…</span>
+                    </div>
+                    <p class="context-note" id="contextNote">Share cuisine, budget, time, or vibe to watch the active context update in real-time.</p>
+                </div>
+
+                <div class="card signal-card">
+                    <h3><i class="fas fa-wave-square"></i> Live Signals</h3>
+                    <ul>
+                        <li><span>Dataset</span><small>500 restaurants · 5K reviews</small></li>
+                        <li><span>Temporal profiles</span><small>learned from check-ins</small></li>
+                        <li><span>LLM router</span><small>Groq Llama 3.3 70B</small></li>
+                    </ul>
+                </div>
+            </aside>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2025 Restaurant Recommendation System | Powered by GROQ Llama 3.3 70B</p>
+        </footer>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
